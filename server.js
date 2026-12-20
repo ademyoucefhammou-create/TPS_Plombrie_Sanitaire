@@ -329,7 +329,8 @@ function serveStatic(req, res, url) {
   if (url.pathname.startsWith('/uploads/')) file = path.join(UPLOADS, path.basename(url.pathname));
   else file = path.join(PUBLIC, url.pathname === '/' ? 'index.html' : url.pathname);
   const safeRoot = url.pathname.startsWith('/uploads/') ? UPLOADS : PUBLIC;
-  if (!file.startsWith(safeRoot) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+  if (url.pathname === '/logo.jpg' && !fs.existsSync(file) && fs.existsSync(path.join(ROOT, 'logo.jpg'))) file = path.join(ROOT, 'logo.jpg');
+  else if (!file.startsWith(safeRoot) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     if (!path.extname(url.pathname)) file = path.join(PUBLIC, 'index.html'); // SPA fallback
     else return send(res, 404, { error: 'not found' });
   }
