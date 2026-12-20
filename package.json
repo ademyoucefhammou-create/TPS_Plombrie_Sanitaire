@@ -1,0 +1,1 @@
+{"description":"TPS PLOMBERIE SANITAIRE e-commerce store (zero-dependency Node.js)","engines":{"node":">=22"},"name":"tps-plomberie-sanitaire","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
